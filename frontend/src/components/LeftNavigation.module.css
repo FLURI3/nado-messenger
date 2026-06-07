@@ -1,0 +1,295 @@
+.navContainer {
+  width: 70px;
+  height: 100vh;
+  background: var(--nox-bg-secondary);
+  border-right: 1px solid var(--nox-border-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0;
+  gap: 16px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.topSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.logoButton {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 16px;
+  transition: var(--nox-transition);
+  position: relative;
+}
+
+.logoButton:hover {
+  transform: scale(1.1);
+}
+
+.logoOrbital {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--nox-accent-blue), var(--nox-accent-violet));
+  border-radius: 50%;
+  position: relative;
+  box-shadow: var(--nox-glow-blue);
+}
+
+.logoOrbital::before {
+  content: '';
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--nox-accent-blue);
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: orbit 8s linear infinite;
+}
+
+.logoIcon {
+  font-size: 24px;
+  font-weight: 700;
+  color: white;
+  z-index: 1;
+}
+
+@keyframes orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.navItems {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  align-items: center;
+}
+
+.navItem {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--nox-text-secondary);
+  transition: all 0.15s ease-out;
+  border-radius: 12px;
+  position: relative;
+  font-size: 20px;
+}
+
+.navItem:hover {
+  background: var(--nox-bg-tertiary);
+  color: var(--nox-text-primary);
+}
+
+.navItem.active {
+  background: rgba(77, 163, 255, 0.15);
+  color: var(--nox-accent-blue);
+  box-shadow: 0 0 12px rgba(77, 163, 255, 0.2);
+}
+
+.navItem.active::after {
+  content: '';
+  position: absolute;
+  right: -8px;
+  width: 3px;
+  height: 24px;
+  background: var(--nox-accent-blue);
+  border-radius: 2px;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tooltip {
+  position: absolute;
+  left: 60px;
+  background: var(--nox-bg-primary);
+  border: 1px solid var(--nox-border-color);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 1000;
+  box-shadow: var(--nox-shadow-sm);
+}
+
+.navItem:hover .tooltip {
+  opacity: 1;
+}
+
+.dropdownContainer {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.dropdown {
+  position: absolute;
+  left: 60px;
+  top: 0;
+  background: var(--nox-bg-primary);
+  border: 1px solid var(--nox-border-color);
+  border-radius: 12px;
+  padding: 8px;
+  min-width: 160px;
+  box-shadow: var(--nox-shadow-md);
+  z-index: 999;
+  backdrop-filter: blur(10px);
+}
+
+.dropdownItem {
+  width: 100%;
+  padding: 10px 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--nox-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  border-radius: 8px;
+  transition: var(--nox-transition);
+  text-align: left;
+}
+
+.dropdownItem:hover {
+  background: var(--nox-bg-secondary);
+  color: var(--nox-accent-blue);
+}
+
+.dropdownItem span:first-child {
+  font-size: 18px;
+  width: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bottomSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid var(--nox-border-color);
+  width: 100%;
+}
+
+.themeButton,
+.profileButton {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--nox-text-secondary);
+  transition: var(--nox-transition);
+  border-radius: 12px;
+  position: relative;
+  font-size: 20px;
+}
+
+.themeButton:hover,
+.profileButton:hover {
+  background: var(--nox-bg-tertiary);
+  color: var(--nox-text-primary);
+}
+
+.profileButton:hover .tooltip,
+.themeButton:hover .tooltip {
+  opacity: 1;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--nox-accent-blue), var(--nox-accent-violet));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  color: white;
+  box-shadow: var(--nox-glow-blue);
+}
+
+/* Scrollbar */
+.navContainer::-webkit-scrollbar {
+  width: 4px;
+}
+
+.navContainer::-webkit-scrollbar-thumb {
+  background: var(--nox-border-color);
+  border-radius: 2px;
+}
+
+.navContainer::-webkit-scrollbar-thumb:hover {
+  background: var(--nox-text-tertiary);
+}
+
+@media (max-width: 768px) {
+  .navContainer {
+    width: 60px;
+    padding: 12px 0;
+  }
+
+  .logoButton {
+    width: 40px;
+    height: 40px;
+  }
+
+  .logoOrbital {
+    width: 40px;
+    height: 40px;
+  }
+
+  .logoOrbital::before {
+    width: 48px;
+    height: 48px;
+  }
+
+  .navItem,
+  .themeButton,
+  .profileButton {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+}

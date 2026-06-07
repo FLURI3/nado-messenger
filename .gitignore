@@ -1,0 +1,36 @@
+# Backend (.gitignore)
+__pycache__
+*.pyc
+*.pyo
+*.egg-info
+dist
+build
+.eggs
+*.egg
+.env
+.venv
+venv/
+env/
+.idea
+.vscode
+*.swp
+*.swo
+*~
+.DS_Store
+*.log
+*.db
+*.backup
+compose_output.txt
+manifest.json
+
+# Frontend (.gitignore)
+node_modules
+dist
+.env
+.env.local
+.idea
+.vscode
+*.swp
+*.swo
+*~
+.DS_Store

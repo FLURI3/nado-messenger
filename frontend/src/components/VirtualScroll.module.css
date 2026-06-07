@@ -1,0 +1,123 @@
+/* Virtual Scroll Component Styles */
+
+.virtualScroll {
+  position: relative;
+  overflow: hidden;
+}
+
+.scrollContainer {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--nox-border-color) transparent;
+}
+
+.scrollContainer::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollContainer::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollContainer::-webkit-scrollbar-thumb {
+  background: var(--nox-border-color);
+  border-radius: 3px;
+}
+
+.scrollContainer::-webkit-scrollbar-thumb:hover {
+  background: var(--nox-text-tertiary);
+}
+
+.virtualItem {
+  box-sizing: border-box;
+}
+
+/* Chat Messages Virtual Scroll */
+.virtualChatMessages {
+  position: relative;
+  overflow: hidden;
+}
+
+.chatScrollContainer {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--nox-border-color) transparent;
+  display: flex;
+  flex-direction: column;
+}
+
+.chatScrollContainer::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chatScrollContainer::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chatScrollContainer::-webkit-scrollbar-thumb {
+  background: var(--nox-border-color);
+  border-radius: 3px;
+}
+
+.chatScrollContainer::-webkit-scrollbar-thumb:hover {
+  background: var(--nox-text-tertiary);
+}
+
+.virtualChatItem {
+  box-sizing: border-box;
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+/* Performance optimizations */
+.virtualScroll,
+.virtualChatMessages {
+  contain: layout style paint;
+}
+
+.scrollContainer,
+.chatScrollContainer {
+  will-change: scroll-position;
+}
+
+.virtualItem,
+.virtualChatItem {
+  contain: layout style;
+}
+
+/* Loading states */
+.virtualScrollLoading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--nox-text-secondary);
+}
+
+/* Empty state */
+.virtualScrollEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--nox-text-tertiary);
+  gap: var(--space-md);
+}
+
+/* Smooth scrolling */
+.scrollContainer.smooth-scroll,
+.chatScrollContainer.smooth-scroll {
+  scroll-behavior: smooth;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .scrollContainer::-webkit-scrollbar,
+  .chatScrollContainer::-webkit-scrollbar {
+    width: 4px;
+  }
+}

@@ -1,0 +1,53 @@
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--nox-accent-blue);
+  cursor: pointer;
+  transition: var(--nox-transition);
+}
+
+.logo svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(var(--nox-glow-blue));
+}
+
+.logo:hover svg {
+  filter: drop-shadow(0 0 30px rgba(77, 163, 255, 0.3));
+}
+
+.size-sm {
+  width: 24px;
+  height: 24px;
+}
+
+.size-md {
+  width: 36px;
+  height: 36px;
+}
+
+.size-lg {
+  width: 48px;
+  height: 48px;
+}
+
+@keyframes rotateOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit {
+  transform-origin: 24px 24px;
+  animation: rotateOrbit 4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit {
+    animation: none;
+  }
+}

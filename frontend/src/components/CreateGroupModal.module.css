@@ -1,0 +1,223 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: var(--nox-bg-secondary);
+  border-radius: 16px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--nox-border-color);
+}
+
+.header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--nox-border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--nox-text-primary);
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--nox-text-secondary);
+  padding: 4px;
+  border-radius: 6px;
+  transition: var(--nox-transition);
+}
+
+.closeButton:hover {
+  background: var(--nox-element-bg);
+  color: var(--nox-text-primary);
+}
+
+.content {
+  padding: 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.formGroup {
+  margin-bottom: 20px;
+}
+
+.formGroup label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--nox-text-primary);
+}
+
+.input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--nox-border-color);
+  border-radius: 8px;
+  font-size: 14px;
+  background: var(--nox-element-bg);
+  color: var(--nox-text-primary);
+  transition: var(--nox-transition);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--nox-accent-blue);
+  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+}
+
+.textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--nox-border-color);
+  border-radius: 8px;
+  font-size: 14px;
+  background: var(--nox-element-bg);
+  color: var(--nox-text-primary);
+  transition: var(--nox-transition);
+  resize: vertical;
+  font-family: inherit;
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: var(--nox-accent-blue);
+  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+}
+
+.usersList {
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid var(--nox-border-color);
+  border-radius: 8px;
+  margin-top: 8px;
+}
+
+.userItem {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--nox-border-color);
+}
+
+.userItem:last-child {
+  border-bottom: none;
+}
+
+.checkbox {
+  margin-right: 12px;
+}
+
+.userLabel {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  width: 100%;
+}
+
+.userAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--nox-accent-blue), var(--nox-accent-violet));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 12px;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.userInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.userName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--nox-text-primary);
+  margin-bottom: 2px;
+}
+
+.userEmail {
+  font-size: 12px;
+  color: var(--nox-text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.footer {
+  padding: 20px 24px;
+  border-top: 1px solid var(--nox-border-color);
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.cancelButton {
+  padding: 10px 20px;
+  border: 1px solid var(--nox-border-color);
+  background: transparent;
+  color: var(--nox-text-secondary);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--nox-transition);
+}
+
+.cancelButton:hover:not(:disabled) {
+  background: var(--nox-element-bg);
+  color: var(--nox-text-primary);
+}
+
+.createButton {
+  padding: 10px 20px;
+  background: var(--nox-accent-blue);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--nox-transition);
+}
+
+.createButton:hover:not(:disabled) {
+  background: var(--nox-accent-violet);
+}
+
+.createButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cancelButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

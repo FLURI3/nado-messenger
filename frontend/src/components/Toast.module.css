@@ -1,0 +1,211 @@
+/* Toast Notification Styles */
+
+.container {
+  position: fixed;
+  top: var(--space-lg);
+  right: var(--space-lg);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--nox-bg-secondary);
+  border: 1px solid var(--nox-border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--nox-shadow-lg);
+  min-width: 300px;
+  max-width: 400px;
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateX(100%);
+  transition: all var(--transition-normal) ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.toast.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.toast.leaving {
+  opacity: 0;
+  transform: translateX(100%);
+}
+
+/* Toast Types */
+.toast.success {
+  border-left: 4px solid var(--nox-accent-green);
+  background: linear-gradient(135deg, var(--nox-bg-secondary), rgba(16, 185, 129, 0.05));
+}
+
+.toast.error {
+  border-left: 4px solid var(--nox-accent-red);
+  background: linear-gradient(135deg, var(--nox-bg-secondary), rgba(239, 68, 68, 0.05));
+}
+
+.toast.warning {
+  border-left: 4px solid var(--nox-accent-orange);
+  background: linear-gradient(135deg, var(--nox-bg-secondary), rgba(245, 158, 11, 0.05));
+}
+
+.toast.info {
+  border-left: 4px solid var(--nox-accent-blue);
+  background: linear-gradient(135deg, var(--nox-bg-secondary), rgba(77, 163, 255, 0.05));
+}
+
+/* Icon */
+.icon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: bold;
+  font-size: 12px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.toast.success .icon {
+  background: var(--nox-accent-green);
+  color: white;
+}
+
+.toast.error .icon {
+  background: var(--nox-accent-red);
+  color: white;
+}
+
+.toast.warning .icon {
+  background: var(--nox-accent-orange);
+  color: white;
+}
+
+.toast.info .icon {
+  background: var(--nox-accent-blue);
+  color: white;
+}
+
+/* Content */
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-weight: 600;
+  color: var(--nox-text-primary);
+  margin-bottom: var(--space-xs);
+  font-size: 14px;
+}
+
+.message {
+  color: var(--nox-text-secondary);
+  font-size: 13px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+/* Action Button */
+.action {
+  margin-top: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--nox-element-bg);
+  border: 1px solid var(--nox-border-color);
+  border-radius: var(--radius-sm);
+  color: var(--nox-text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast) ease;
+}
+
+.action:hover {
+  background: var(--nox-element-bg-hover);
+  border-color: var(--nox-accent-blue);
+  color: var(--nox-accent-blue);
+}
+
+/* Close Button */
+.close {
+  background: none;
+  border: none;
+  color: var(--nox-text-tertiary);
+  font-size: 18px;
+  cursor: pointer;
+  padding: var(--space-xs);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast) ease;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.close:hover {
+  background: var(--nox-element-bg-hover);
+  color: var(--nox-text-primary);
+}
+
+/* Progress Bar */
+.toast::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: currentColor;
+  opacity: 0.3;
+  animation: progress 5s linear forwards;
+}
+
+.toast.success::after {
+  background: var(--nox-accent-green);
+}
+
+.toast.error::after {
+  background: var(--nox-accent-red);
+}
+
+.toast.warning::after {
+  background: var(--nox-accent-orange);
+}
+
+.toast.info::after {
+  background: var(--nox-accent-blue);
+}
+
+@keyframes progress {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    top: var(--space-md);
+    right: var(--space-md);
+    left: var(--space-md);
+  }
+  
+  .toast {
+    min-width: auto;
+    max-width: none;
+  }
+}
+
+/* Hover pause animation */
+.toast:hover::after {
+  animation-play-state: paused;
+}

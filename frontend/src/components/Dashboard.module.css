@@ -1,0 +1,29 @@
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 20px;
+  color: var(--nox-text-secondary);
+}
+
+.emptyOrbit {
+  font-size: 80px;
+  animation: orbit 4s linear infinite;
+  filter: drop-shadow(var(--nox-glow-violet));
+}
+
+.emptyState h2 {
+  font-size: 28px;
+  color: var(--nox-text-primary);
+  letter-spacing: 1px;
+  margin-top: 10px;
+}
+
+.emptyState p {
+  font-size: 16px;
+  color: var(--nox-text-secondary);
+  text-align: center;
+  max-width: 300px;
+}
